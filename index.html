@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let There Be</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&family=DotGothic16&family=IBM+Plex+Mono:wght@400;600&family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Karla:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Nunito:wght@400;600&family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   LOOKS
+   Each look is a set of named values (tokens). The rest of the page
+   only ever uses the tokens, so switching look changes everything.
+   Layout idea: world on top, reading in the middle, effort ladder below.
+------------------------------------------------------------------- */
+:root {
+  /* default look: muted */
+  --bg: #d9d6cb;
+  --panel: #e7e4da;
+  --ink: #30352d;
+  --soft: #666b5e;
+  --accent: #56725c;
+  --on-accent: #f3f1ea;
+  --line: #b9b6a8;
+  --night: #262b29;
+  --light: #ead9a6;
+  --radius: 4px;
+  --border: 1px;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Karla", "Helvetica Neue", Arial, sans-serif;
+  --body-size: 17px;
+  color-scheme: light;
+}
+:root[data-look="pixel"] {
+  --bg: #1a1a38;
+  --panel: #27274f;
+  --ink: #f4f0d8;
+  --soft: #aeacd0;
+  --accent: #ffcd4a;
+  --on-accent: #1a1a38;
+  --line: #f4f0d8;
+  --night: #0b0b1f;
+  --light: #fff3b0;
+  --radius: 0px;
+  --border: 3px;
+  --font-display: "Pixelify Sans", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+  --body-size: 22px;
+  color-scheme: dark;
+}
+/* Pixel look, text font choices. Headings stay pixel; only reading text changes. */
+:root[data-look="pixel"][data-pfont="mono"] {
+  --font-body: "IBM Plex Mono", "Courier New", monospace;
+  --body-size: 16px;
+}
+:root[data-look="pixel"][data-pfont="rounded"] {
+  --font-body: "Nunito", "Trebuchet MS", sans-serif;
+  --body-size: 17px;
+}
+:root[data-look="pixel"][data-pfont="serif"] {
+  --font-body: "Newsreader", Georgia, serif;
+  --body-size: 18px;
+}
+:root[data-look="pixel"][data-pfont="softpixel"] {
+  --font-body: "DotGothic16", "Courier New", monospace;
+  --body-size: 17px;
+}
+:root[data-look="pixel"][data-pfont="clean"] {
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --body-size: 17px;
+}
+:root[data-look="pixel"][data-pfont="courier"] {
+  --font-body: "Courier Prime", "Courier New", monospace;
+  --body-size: 17px;
+}
+
+/* Pixel look, heading font choices */
+:root[data-look="pixel"][data-phead="silkscreen"] { --font-display: "Silkscreen", "Courier New", monospace; }
+:root[data-look="pixel"][data-phead="arcade"] { --font-display: "Press Start 2P", "Courier New", monospace; }
+:root[data-look="pixel"][data-phead="arcade"] h1 { font-size: 1.25em; line-height: 1.4; }
+:root[data-look="pixel"][data-phead="arcade"] h2,
+:root[data-look="pixel"][data-phead="arcade"] .score { font-size: 0.85em; line-height: 1.5; }
+:root[data-look="pixel"][data-phead="jersey"] { --font-display: "Jersey 10", "Courier New", monospace; }
+:root[data-look="pixel"][data-phead="jersey"] h1 { font-size: 2.6em; }
+:root[data-look="pixel"][data-phead="jersey"] h2,
+:root[data-look="pixel"][data-phead="jersey"] .score { font-size: 1.7em; }
+
+/* Pixel look, colour palettes. "night" is the default set above. */
+:root[data-look="pixel"][data-ppal="handheld"] {
+  --bg: #9bbc0f; --panel: #8bac0f; --ink: #0f380f; --soft: #2a5a2a;
+  --accent: #0f380f; --on-accent: #9bbc0f; --line: #0f380f;
+  --night: #0f380f; --light: #cfe08a;
+  --paper: #e4efae;   /* a fifth, palest green, used only for the verses */
+  color-scheme: light;
+}
+:root[data-look="pixel"][data-ppal="dawn"] {
+  --bg: #2d1b3d; --panel: #45284f; --ink: #ffe9d6; --soft: #d6adbb;
+  --accent: #ff9e7a; --on-accent: #2d1b3d; --line: #ffe9d6;
+  --night: #170d24; --light: #ffd9a0;
+}
+:root[data-look="pixel"][data-ppal="parchment"] {
+  --bg: #efe6cf; --panel: #f8f1dd; --ink: #3b2f24; --soft: #75654f;
+  --accent: #a2452f; --on-accent: #f8f1dd; --line: #3b2f24;
+  --night: #2a2233; --light: #f4d98a;
+  color-scheme: light;
+}
+:root[data-look="pixel"][data-ppal="sea"] {
+  --bg: #0e2a33; --panel: #17404b; --ink: #e6f6f2; --soft: #a3cdca;
+  --accent: #5fe0c0; --on-accent: #0e2a33; --line: #e6f6f2;
+  --night: #071a21; --light: #d9fff0;
+}
+:root[data-look="dreamy"] {
+  --bg: #ebe5f4;
+  --panel: #f8f4fb;
+  --ink: #3a3358;
+  --soft: #7a739c;
+  --accent: #c9627f;
+  --on-accent: #fff8fa;
+  --line: #d9cfe8;
+  --night: #2a2450;
+  --light: #ffe7c2;
+  --radius: 22px;
+  --border: 1px;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Nunito", "Trebuchet MS", sans-serif;
+  --body-size: 17px;
+  color-scheme: light;
+}
+:root[data-look="clear"] {
+  --bg: #ffffff;
+  --panel: #f3f6f9;
+  --ink: #10151c;
+  --soft: #56616e;
+  --accent: #0a62bd;
+  --on-accent: #ffffff;
+  --line: #d3dae2;
+  --night: #0e1726;
+  --light: #ffd84d;
+  --radius: 8px;
+  --border: 1px;
+  --font-display: "Figtree", "Segoe UI", Arial, sans-serif;
+  --font-body: "Figtree", "Segoe UI", Arial, sans-serif;
+  --body-size: 17px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  padding: 0 0 48px;
+}
+:root[data-look="dreamy"] body {
+  background: linear-gradient(170deg, #ebe5f4 0%, #f6e4e6 60%, #fbeedd 100%) fixed;
+}
+main {
+  max-width: 660px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+h1, h2 {
+  font-family: var(--font-display);
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+h1 { font-size: 1.9em; }
+h2 { font-size: 1.3em; }
+p { margin: 0; }
+.soft { color: var(--soft); }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  justify-content: space-between;
+}
+
+/* look switcher */
+.looks { display: flex; flex-wrap: wrap; gap: 6px; }
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+button:focus-visible, textarea:focus-visible, .word:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+button[aria-pressed="true"], button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+button:disabled { opacity: 0.55; cursor: default; }
+
+.panel {
+  background: var(--panel);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ------------------------------------------------------------------
+   THE UNIVERSE
+   The world is not a box on the page. It is the top of the page: a
+   band of deep space, in its own colours, whatever look is chosen.
+   The green "handheld" below is the device you use to explore it.
+------------------------------------------------------------------- */
+.cosmos {
+  --space: #04050d;
+  --space-ink: #e8ecff;
+  --space-soft: #8f98c7;
+  --space-glow: #ffe38a;
+  background: var(--space);
+  color: var(--space-ink);
+  padding: 22px 16px 26px;
+  position: relative;
+  overflow: hidden;
+}
+.cosmos-inner {
+  position: relative;            /* sits on top of the canvas */
+  max-width: 660px;
+  min-height: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.space-gap { flex: 1; min-height: 300px; }   /* empty room where the world floats */
+.cosmos .soft, .cosmos .note { color: var(--space-soft); }
+#world {
+  position: absolute;            /* stretched over the whole black band */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;   /* keep the big pixels sharp */
+}
+.score-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: space-between; align-items: baseline;
+}
+.score { font-family: var(--font-display); font-size: 1.25em; font-variant-numeric: tabular-nums; }
+.cosmos .score { color: var(--space-glow); }
+.meter { height: 10px; background: #141a3a; overflow: hidden; }
+.meter span {
+  display: block; height: 100%;
+  width: 0%;
+  background: var(--space-glow);
+  transition: width 0.6s ease;
+}
+
+/* the seven worlds still to explore */
+.days {
+  list-style: none; margin: 6px 0 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+  font-size: 0.72em;
+  color: var(--space-soft);
+}
+.days li { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.days .planet {
+  width: 30px; height: 30px;
+  border: 2px dashed #39416f;      /* locked: only an outline */
+}
+.days .now .planet { border: 2px solid var(--space-glow); background: #16306e; }
+.days .open .planet { border: 2px solid #4aa0e0; background: linear-gradient(90deg, #c9ecff 50%, #0b1233 50%); }
+.days .now, .days .open { color: var(--space-ink); }
+.days .open .planet.sky { background: linear-gradient(90deg, #ffffff 30%, #4aa0e0 30% 70%, #0b1233 70%); }
+.days button {
+  all: unset;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.days button:focus-visible { outline: 2px solid var(--space-glow); outline-offset: 3px; }
+.days .viewing .planet { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+main { padding: 20px 16px 0; }
+
+/* reading */
+.verses { max-width: 62ch; }
+.verses p + p { margin-top: 8px; }
+.verses sup { color: var(--soft); font-size: 0.7em; margin-right: 3px; }
+.word {
+  font: inherit; color: inherit;
+  background: none; border: none; padding: 0;
+  border-bottom: 2px dotted var(--accent);
+  border-radius: 0;
+  cursor: pointer;
+}
+.wordcard {
+  border-left: 4px solid var(--accent);
+  padding: 6px 12px;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+.wordcard .original { font-size: 1.5em; line-height: 1.2; }
+
+/* Pixel look: the verses sit on their own "screen" so they stand apart
+   from the world above and the ladder below. */
+:root[data-look="pixel"] .reading {
+  background: var(--paper, var(--panel));
+  box-shadow: 6px 6px 0 var(--line);
+}
+:root[data-look="pixel"] .reading .score-row {
+  background: var(--ink);
+  color: var(--paper, var(--panel));
+  margin: -18px -18px 4px;
+  padding: 8px 18px;
+}
+:root[data-look="pixel"] .reading .score-row .note { color: inherit; }
+:root[data-look="pixel"] .reading .verses sup {
+  background: var(--ink);
+  color: var(--paper, var(--panel));
+  padding: 1px 6px;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+:root[data-look="pixel"] .reading .verses p + p { margin-top: 12px; }
+
+/* ladder */
+.ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ladder li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ladder li:last-child { border-bottom: none; padding-bottom: 0; }
+.ladder .pts { font-variant-numeric: tabular-nums; color: var(--soft); white-space: nowrap; }
+.ladder li.done .pts { color: var(--accent); font-weight: 600; }
+.ladder .wide { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
+textarea {
+  font: inherit; color: var(--ink);
+  background: var(--bg);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { font-size: 0.88em; color: var(--soft); }
+summary { cursor: pointer; font-family: var(--font-display); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<section class="cosmos" id="cosmos" aria-label="The world">
+  <canvas id="world" role="img" aria-label="A dark, water-covered world in empty space. Light spreads across it as you earn points."></canvas>
+  <div class="cosmos-inner">
+    <div>
+      <h1>Let There Be</h1>
+      <p class="soft">Prototype. Read, go deeper, and light reaches a dark world.</p>
+    </div>
+    <div class="space-gap" id="spaceGap"></div>
+    <div class="score-row">
+      <h2 id="worldTitle">Day one: light</h2>
+      <span class="score"><span id="points">0</span> / <span id="cost">50</span> light</span>
+    </div>
+    <div class="meter"><span id="meterFill"></span></div>
+    <p class="soft" id="worldStatus"></p>
+    <ol class="days" id="days"></ol>
+  </div>
+</section>
+
+<main>
+
+  <section class="panel reading" aria-label="Today's reading">
+    <div class="score-row">
+      <h2 id="reference"></h2>
+      <span class="note" id="readingCount"></span>
+    </div>
+    <div class="verses" id="verses"></div>
+    <p class="note">Dotted words open their Hebrew or Greek meaning. Text: Berean Standard Bible.</p>
+    <div class="wordcard" id="wordcard" hidden></div>
+  </section>
+
+  <section class="panel" aria-label="Effort ladder">
+    <h2>How far will you go today?</h2>
+    <ul class="ladder">
+      <li id="stepRead">
+        <span>Read the passage</span><span class="pts">+10</span>
+        <div class="wide"><div class="actions">
+          <button type="button" class="primary" id="btnRead">I have read it</button>
+        </div></div>
+      </li>
+      <li id="stepWord">
+        <span>Open one original word</span><span class="pts">+10</span>
+        <div class="wide"><span class="note" id="wordHint">Tap any dotted word in the passage.</span></div>
+      </li>
+      <li id="stepJournal">
+        <label for="journal">Write one line about it</label><span class="pts">+20</span>
+        <div class="wide">
+          <textarea id="journal" placeholder="What stood out to you?"></textarea>
+          <div class="actions">
+            <button type="button" id="btnJournal">Save my line</button>
+            <span class="note" id="journalHint"></span>
+          </div>
+        </div>
+      </li>
+      <li id="stepShare">
+        <span>Share the verse</span><span class="pts">+5</span>
+        <div class="wide"><div class="actions">
+          <button type="button" id="btnShare">Copy verse to share</button>
+          <span class="note" id="shareHint"></span>
+        </div></div>
+      </li>
+    </ul>
+    <div class="actions">
+      <button type="button" class="primary" id="btnNext">Next reading</button>
+      <button type="button" id="btnReset">Start over</button>
+    </div>
+  </section>
+
+  <details class="panel">
+    <summary>Change the look</summary>
+    <div>
+      <p class="note">Try a look</p>
+      <div class="looks" id="looks">
+        <button type="button" data-look="muted">Muted</button>
+        <button type="button" data-look="dreamy">Dreamy</button>
+        <button type="button" data-look="pixel">Pixel</button>
+        <button type="button" data-look="clear">Clear</button>
+      </div>
+      <div id="pixelBox" hidden>
+        <p class="note" style="margin-top:8px">Pixel colours</p>
+        <div class="looks" data-setting="pixelPalette">
+          <button type="button" data-value="night">Night</button>
+          <button type="button" data-value="dawn">Dawn</button>
+          <button type="button" data-value="sea">Sea</button>
+          <button type="button" data-value="parchment">Parchment</button>
+          <button type="button" data-value="handheld">Handheld</button>
+        </div>
+        <p class="note" style="margin-top:8px">Pixel heading font</p>
+        <div class="looks" data-setting="pixelHead">
+          <button type="button" data-value="pixelify">Chunky</button>
+          <button type="button" data-value="silkscreen">Tidy</button>
+          <button type="button" data-value="jersey">Tall</button>
+          <button type="button" data-value="arcade">Arcade</button>
+        </div>
+        <p class="note" style="margin-top:8px">Pixel text font</p>
+        <div class="looks" data-setting="pixelFont">
+          <button type="button" data-value="mono">Typewriter</button>
+          <button type="button" data-value="courier">Old typewriter</button>
+          <button type="button" data-value="clean">Clean</button>
+          <button type="button" data-value="rounded">Rounded</button>
+          <button type="button" data-value="serif">Book</button>
+          <button type="button" data-value="softpixel">Soft pixel</button>
+          <button type="button" data-value="pixel">Full pixel</button>
+        </div>
+      </div>
+    </div>
+  </details>
+
+</main>
+
+<script>
+/* ==================================================================
+   1. DATA  (the things that never change while you play)
+   ================================================================== */
+
+// Each reading has a reference and verses.
+// A word written as {English|key} becomes tappable; the key looks up
+// its entry in WORDS below.
+const READINGS = [
+  {
+    reference: "Genesis 1:1-2",
+    verses: [
+      [1, "{In the beginning|reshit} {God|elohim} {created|bara} the heavens and the earth."],
+      [2, "Now the earth was {formless|tohu} and {void|bohu}, and darkness was over the surface of the deep. And the {Spirit|ruach} of God was hovering over the surface of the waters."]
+    ]
+  },
+  {
+    reference: "Genesis 1:3-5",
+    verses: [
+      [3, "And God said, “Let there be {light|or},” and there was light."],
+      [4, "And God saw that the light was {good|tov}, and He separated the light from the darkness."],
+      [5, "God called the light “{day|yom},” and the darkness He called “night.” And there was evening, and there was morning—the first day."]
+    ]
+  },
+  {
+    reference: "John 1:1-5",
+    verses: [
+      [1, "In the beginning was the {Word|logos}, and the Word was with God, and the Word was God."],
+      [2, "He was with God in the beginning."],
+      [3, "Through Him all things were made, and without Him nothing was made that has been made."],
+      [4, "In Him was {life|zoe}, and that life was the {light|phos} of men."],
+      [5, "The light shines in the darkness, and the darkness has not {overcome|katalambano} it."]
+    ]
+  },
+  {
+    reference: "Genesis 1:6-8",
+    verses: [
+      [6, "And God said, “Let there be an {expanse|raqia} between the {waters|mayim}, to separate the waters from the waters.”"],
+      [7, "So God made the expanse and separated the waters beneath it from the waters above. And it was so."],
+      [8, "God called the expanse “{sky|shamayim}.” And there was evening, and there was morning—the second day."]
+    ]
+  },
+  {
+    reference: "Psalm 19:1-2",
+    verses: [
+      [1, "The heavens {declare|saphar} the {glory|kavod} of God; the skies proclaim the work of His hands."],
+      [2, "Day after day they pour forth speech; night after night they reveal knowledge."]
+    ]
+  },
+  {
+    reference: "Psalm 8:3-4",
+    verses: [
+      [3, "When I behold Your {heavens|shamayim}, the work of Your fingers, the moon and the stars, which You have set in place—"],
+      [4, "what is {man|enosh} that You are mindful of him, or the son of man that You care for him?"]
+    ]
+  },
+  {
+    reference: "Psalm 23:1-3",
+    verses: [
+      [1, "The LORD is my {shepherd|roeh}; I shall not want."],
+      [2, "He makes me lie down in green pastures; He leads me beside quiet {waters|mayim}."],
+      [3, "He restores my {soul|nephesh}; He guides me in the paths of righteousness for the sake of His name."]
+    ]
+  },
+  {
+    reference: "John 3:16",
+    verses: [
+      [16, "For God so {loved|agapao} the {world|kosmos} that He gave His one and only Son, that everyone who believes in Him shall not perish but have {eternal|aionios} life."]
+    ]
+  }
+];
+
+const WORDS = {
+  reshit: { original: "רֵאשִׁית", say: "reshit", lang: "Hebrew", meaning: "Beginning, first, the best part. It comes from the word for head." },
+  elohim: { original: "אֱלֹהִים", say: "Elohim", lang: "Hebrew", meaning: "God. The form is plural, yet it takes a singular verb here." },
+  bara:   { original: "בָּרָא", say: "bara", lang: "Hebrew", meaning: "To create. In the Bible only God is ever the one who does this verb." },
+  tohu:   { original: "תֹּהוּ", say: "tohu", lang: "Hebrew", meaning: "Formless, a wasteland, emptiness with no shape." },
+  bohu:   { original: "בֹּהוּ", say: "bohu", lang: "Hebrew", meaning: "Void, empty. It rhymes with tohu on purpose: tohu va-bohu." },
+  ruach:  { original: "רוּחַ", say: "ruach", lang: "Hebrew", meaning: "Spirit, wind and breath. One word carries all three." },
+  or:     { original: "אוֹר", say: "or", lang: "Hebrew", meaning: "Light. It appears here before the sun, which comes on day four." },
+  tov:    { original: "טוֹב", say: "tov", lang: "Hebrew", meaning: "Good, pleasant, fit for its purpose." },
+  yom:    { original: "יוֹם", say: "yom", lang: "Hebrew", meaning: "Day. It can mean daylight hours, a full day, or a span of time." },
+  logos:  { original: "λόγος", say: "logos", lang: "Greek", meaning: "Word, message, reason. The root of the English word logic." },
+  zoe:    { original: "ζωή", say: "zoe", lang: "Greek", meaning: "Life in its fullest sense, more than being biologically alive." },
+  phos:   { original: "φῶς", say: "phos", lang: "Greek", meaning: "Light. The root of the English words photo and phosphorus." },
+  raqia:  { original: "רָקִיעַ", say: "raqia", lang: "Hebrew", meaning: "Expanse. Something spread or hammered out, like beaten metal. Older Bibles say firmament." },
+  mayim:  { original: "מַיִם", say: "mayim", lang: "Hebrew", meaning: "Waters. The word is always plural in Hebrew." },
+  shamayim: { original: "שָׁמַיִם", say: "shamayim", lang: "Hebrew", meaning: "Sky, heavens. One word covers the air, the stars and God's dwelling." },
+  saphar: { original: "סָפַר", say: "saphar", lang: "Hebrew", meaning: "To count, and so to recount or tell. The root of the word for a book or scroll." },
+  kavod:  { original: "כָּבוֹד", say: "kavod", lang: "Hebrew", meaning: "Glory. Its root means weight or heaviness: something that matters." },
+  enosh:  { original: "אֱנוֹשׁ", say: "enosh", lang: "Hebrew", meaning: "Man, humankind, with a sense of being mortal and frail." },
+  roeh:   { original: "רֹעֶה", say: "ro'eh", lang: "Hebrew", meaning: "Shepherd. One who feeds, leads and guards a flock." },
+  nephesh: { original: "נֶפֶשׁ", say: "nephesh", lang: "Hebrew", meaning: "Soul, life, the whole living self. Its oldest sense is throat or breath." },
+  agapao: { original: "ἀγαπάω", say: "agapao", lang: "Greek", meaning: "To love by choice and commitment, seeking the other's good." },
+  kosmos: { original: "κόσμος", say: "kosmos", lang: "Greek", meaning: "World, the ordered whole. The root of the English word cosmos." },
+  aionios: { original: "αἰώνιος", say: "aionios", lang: "Greek", meaning: "Eternal, of the age to come. From aion, an age." },
+  katalambano: { original: "καταλαμβάνω", say: "katalambano", lang: "Greek", meaning: "To seize or overtake. It can also mean to grasp with the mind, so some translations say understood." }
+};
+
+// The seven worlds. Only day one is playable in this prototype.
+const DAYS = ["Light", "Sky", "Land", "Stars", "Sea life", "Animals", "Rest"];
+
+// Every world changes ten times on the way to being finished.
+// One list per world that has been built so far.
+const DAY_TITLES = ["Day one: light", "Day two: sky"];
+const STAGES = [
+  [
+    "Darkness over the deep.",
+    "A spark appears in the void.",
+    "The first light touches the edge of the world.",
+    "The waters begin to stir.",
+    "Rays stretch across the void.",
+    "A crescent of day.",
+    "The darkness around the light turns deep blue.",
+    "The waters glint.",
+    "A halo forms around the world.",
+    "Day is almost here.",
+    "Light and darkness are separated: day on one side, night on the other."
+  ],
+  [
+    "A lit world of water, with nothing above it.",
+    "Mist rises at the edge of the waters.",
+    "The mist lifts higher.",
+    "A thin blue line appears around the world: the expanse.",
+    "The expanse widens.",
+    "The first clouds form.",
+    "More clouds gather.",
+    "The clouds begin to drift.",
+    "The sky brightens to blue.",
+    "Cloud shadows fall on the sea.",
+    "The waters above are separated from the waters below. God called the expanse sky."
+  ]
+];
+
+// The rules of the game, in one place so they are easy to change.
+const POINTS = { read: 10, word: 10, journal: 20, share: 5 };
+const UNLOCK_COST = 50;       // points needed to finish a day of creation
+const STAGE_SIZE = UNLOCK_COST / 10;   // the world changes this often
+const MIN_JOURNAL_LENGTH = 10;
+const LOOKS = ["muted", "dreamy", "pixel", "clear"];
+const SAVE_KEY = "seven-days-prototype";
+
+/* ==================================================================
+   2. STATE  (the things that change while you play)
+   ================================================================== */
+
+function freshState() {
+  return {
+    points: 0,
+    readingIndex: 0,
+    // which steps are done for the current reading
+    done: { read: false, word: false, journal: false, share: false },
+    journal: [],          // every line the player has saved
+    look: "pixel",
+    // choices that only apply inside the pixel look
+    pixelFont: "courier",
+    pixelHead: "silkscreen",
+    pixelPalette: "handheld"
+  };
+}
+
+let state = loadState();
+let viewDay = null;   // a finished world the player is looking back at (null = the current one)
+
+// Saving is a convenience. If the browser refuses, the game still works.
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (saved && typeof saved.points === "number") {
+      return Object.assign(freshState(), saved);
+    }
+  } catch (error) { /* nothing saved, or storage is unavailable */ }
+  return freshState();
+}
+
+function saveState() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch (error) { /* carry on without saving */ }
+}
+
+/* ==================================================================
+   3. RULES  (functions that change the state)
+   ================================================================== */
+
+// Award a step once per reading. Returns true if points were given.
+function completeStep(step) {
+  if (state.done[step]) return false;
+  viewDay = null;                // earning light brings you back to the current world
+  state.done[step] = true;
+  state.points += POINTS[step];
+  saveState();
+  render();
+  return true;
+}
+
+function nextReading() {
+  state.readingIndex = (state.readingIndex + 1) % READINGS.length;
+  state.done = { read: false, word: false, journal: false, share: false };
+  saveState();
+  render();
+}
+
+function plainText(reading) {
+  // Turn {created|bara} back into created.
+  const text = reading.verses
+    .map(([number, line]) => line.replace(/\{([^|}]+)\|[^}]+\}/g, "$1"))
+    .join(" ");
+  return text + " (" + reading.reference + ", BSB)";
+}
+
+/* ==================================================================
+   4. SCREEN  (functions that draw the state)
+   ================================================================== */
+
+const el = (id) => document.getElementById(id);
+
+function render() {
+  const reading = READINGS[state.readingIndex];
+
+  // look
+  document.documentElement.dataset.look = state.look;
+  document.querySelectorAll("#looks button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.look === state.look));
+  });
+
+  document.documentElement.dataset.pfont = state.pixelFont;
+  document.documentElement.dataset.phead = state.pixelHead;
+  document.documentElement.dataset.ppal = state.pixelPalette;
+  el("pixelBox").hidden = state.look !== "pixel";
+  document.querySelectorAll("#pixelBox [data-setting]").forEach((group) => {
+    const current = state[group.dataset.setting];
+    group.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.value === current));
+    });
+  });
+
+  // world
+  const finished = Math.floor(state.points / UNLOCK_COST);      // worlds completed
+  const allBuilt = finished >= STAGES.length;                   // nothing further exists yet
+  const today = allBuilt ? STAGES.length - 1 : finished;        // the world being worked on
+  const todayPoints = allBuilt ? UNLOCK_COST : state.points - today * UNLOCK_COST;
+
+  // which world is on screen: the current one, or a finished one being revisited
+  const shown = (viewDay !== null && viewDay < today) ? viewDay : today;
+  const shownPoints = shown === today ? todayPoints : UNLOCK_COST;
+  const progress = shownPoints / UNLOCK_COST;
+  const stage = Math.floor(shownPoints / STAGE_SIZE);
+
+  showWorld(shown, progress, stage);
+  el("points").textContent = shownPoints;
+  el("cost").textContent = UNLOCK_COST;
+  el("meterFill").style.width = (progress * 100) + "%";
+  el("worldTitle").textContent = DAY_TITLES[shown];
+  let after = " Next change at " + ((stage + 1) * STAGE_SIZE) + " light.";
+  if (shown !== today) after = " You are looking back at a finished world.";
+  else if (allBuilt) after = " Day three, land, is not built yet.";
+  el("worldStatus").textContent = STAGES[shown][stage] + after;
+
+  // the seven worlds: finished ones are "open", the current one is "now"
+  el("days").innerHTML = DAYS.map((name, index) => {
+    const status = index < finished ? "open" : (index === finished ? "now" : "locked");
+    const label = (index + 1) + " " + (status === "locked" ? "?" : name);
+    const planet = '<span class="planet' + (index === 1 ? " sky" : "") + '"></span>';
+    const canVisit = index <= today;
+    return '<li class="' + status + (index === shown ? " viewing" : "") + '">' +
+      (canVisit ? '<button type="button" data-day="' + index + '">' + planet + label + "</button>"
+                : planet + label) + "</li>";
+  }).join("");
+
+  // reading
+  el("reference").textContent = reading.reference;
+  el("readingCount").textContent = "Reading " + (state.readingIndex + 1) + " of " + READINGS.length;
+  el("verses").innerHTML = reading.verses.map(([number, line]) => {
+    const withWords = line.replace(/\{([^|}]+)\|([^}]+)\}/g,
+      '<button type="button" class="word" data-key="$2">$1</button>');
+    return "<p><sup>" + number + "</sup>" + withWords + "</p>";
+  }).join("");
+
+  // ladder
+  for (const step of ["read", "word", "journal", "share"]) {
+    const id = "step" + step[0].toUpperCase() + step.slice(1);
+    el(id).classList.toggle("done", state.done[step]);
+    el(id).querySelector(".pts").textContent =
+      (state.done[step] ? "✓ " : "") + "+" + POINTS[step];
+  }
+  el("btnRead").disabled = state.done.read;
+  el("btnRead").textContent = state.done.read ? "Read" : "I have read it";
+  el("btnJournal").disabled = state.done.journal;
+  el("journal").disabled = state.done.journal;
+  el("btnShare").disabled = state.done.share;
+  el("wordHint").textContent = state.done.word
+    ? "Done. Keep exploring the other words if you like."
+    : "Tap any dotted word in the passage.";
+}
+
+/* ------------------------------------------------------------------
+   Drawing the world
+   The canvas covers the whole black band. It has far fewer pixels than
+   the screen (one for every 4 x 4 screen pixels) and the browser
+   stretches it, which is what makes it pixel art.
+------------------------------------------------------------------- */
+const PIXEL_SIZE = 4;
+
+function rgb(hex) {
+  return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+}
+const COLOUR = {
+  space: rgb("#04050d"),
+  sky: [rgb("#0b1638"), rgb("#142a66"), rgb("#23489a")],          // dim to bright
+  dust: rgb("#1b2350"), dustBright: rgb("#4a57a0"),
+  ray: rgb("#6b5622"),
+  core: rgb("#fffbe6"), gold: rgb("#ffe38a"), ember: rgb("#8a6a2a"),
+  water: [rgb("#0b1233"), rgb("#16306e"), rgb("#2360b0"), rgb("#4aa0e0"), rgb("#c9ecff")],
+  deepWave: rgb("#0f1a45"),
+  glint: rgb("#ffffff"),
+  halo: rgb("#2360b0"),
+  mist: rgb("#9cc9ee"),
+  cloud: [rgb("#1f2c5c"), rgb("#a9c8ea"), rgb("#ffffff")],        // night side to day side
+  air: [rgb("#142a66"), rgb("#2f74c4"), rgb("#6fb8f0")]
+};
+
+// A fixed pattern that decides which pixels switch first as a shade
+// changes. It gives the dotted blending old consoles used ("dithering").
+const DITHER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+
+// Same input always gives the same pseudo-random number from 0 to 1.
+function noise(x, y) {
+  let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+
+// A softer version: nearby points get similar numbers, which makes blobs.
+function smoothNoise(x, y) {
+  const x0 = Math.floor(x), y0 = Math.floor(y);
+  const fx = x - x0, fy = y - y0;
+  const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+  const top = noise(x0, y0) + (noise(x0 + 1, y0) - noise(x0, y0)) * sx;
+  const bottom = noise(x0, y0 + 1) + (noise(x0 + 1, y0 + 1) - noise(x0, y0 + 1)) * sx;
+  return top + (bottom - top) * sy;
+}
+
+// Colour every pixel.
+//   view  = size of the canvas and where the globe sits
+//   day   = which world: 0 is light, 1 is sky
+//   p     = smooth progress through that day, 0 to 1
+//   stage = 0 to 10, ten steps per day (switches features on)
+//   frame = a counter that ticks up, used for movement
+function paint(pixels, view, day, progress, dayStage, frame) {
+  const w = view.w, h = view.h, gx = view.gx, gy = view.gy, r = view.r;
+
+  // Day one's light stays finished once you are on day two.
+  const p = day >= 1 ? 1 : progress;
+  const stage = day >= 1 ? 10 : dayStage;
+  const sky = day >= 1 ? dayStage : 0;          // day two's own ten steps
+
+  // day two: clouds are soft blobs of noise that cover more as the day goes on
+  const cloudCover = 0.2 + (sky - 5) * 0.05;
+  const cloudDrift = sky >= 7 ? frame * 0.25 : 0;
+  function cloudAt(x, y) {
+    return smoothNoise((x - gx + cloudDrift) / 9, (y - gy) / 5) > 1 - cloudCover;
+  }
+  const airWidth = sky >= 3 ? 0.06 + (sky - 3) * 0.02 : 0;     // the expanse
+  const airEdge = (1 + airWidth) * (1 + airWidth);
+
+  const lightX = Math.max(6, gx - r * 2.3);
+  const lightY = gy - r * 0.75;
+  const reach = stage >= 1 ? 2 + p * r * 0.5 : 0;            // stage 1: the spark
+  const turn = p * 2.2;                                       // angle of the light
+  const lx = -Math.sin(turn), ly = -0.15, lz = -Math.cos(turn);
+  const strength = stage >= 2 ? Math.min(1, p * 3) : 0;       // stage 2: light lands on the world
+  const drift = stage >= 3 ? frame * 0.4 : 0;                 // stage 3: the waters move
+  const skyPower = stage >= 10 ? 1 : stage >= 9 ? 0.7 : stage >= 6 ? 0.45 : 0;  // stages 6, 9, 10
+
+  let i = 0;
+  for (let y = 0; y < h; y++) {
+    // keep the bottom of the band dark so the score stays readable
+    const calm = Math.min(1, Math.max(0, (h * 0.74 - y) / (h * 0.12)));
+    for (let x = 0; x < w; x++) {
+      const threshold = DITHER[y & 3][x & 3] / 16;
+      const fromLight = Math.hypot(x - lightX, y - lightY);
+      let c = COLOUR.space;
+
+      // the void itself brightens around the light
+      if (skyPower) {
+        const glow = skyPower * calm * (1 - fromLight / (w * 0.75)) + (threshold - 0.5) * 0.25;
+        if (glow > 0.62) c = COLOUR.sky[2];
+        else if (glow > 0.42) c = COLOUR.sky[1];
+        else if (glow > 0.25) c = COLOUR.sky[0];
+      }
+
+      // faint dust; a few specks blink (the stars arrive on day four)
+      const speck = noise(x, y);
+      if (speck < 0.006) c = (speck < 0.0015 && (frame >> 3) % 2) ? COLOUR.dustBright : COLOUR.dust;
+
+      // stage 4: rays
+      if (stage >= 4) {
+        const angle = Math.atan2(y - lightY, x - lightX);
+        if (Math.sin(angle * 16) > 0.8 && calm * (1 - fromLight / (reach * 7)) > threshold) c = COLOUR.ray;
+      }
+
+      // the light itself
+      if (reach) {
+        const d = fromLight / reach;
+        if (d < 2 && 1.15 - d * 0.6 > threshold + 0.2) c = d < 0.45 ? COLOUR.core : (d < 1 ? COLOUR.gold : COLOUR.ember);
+      }
+
+      // the world: a ball of dark water
+      const nx = (x - gx) / r, ny = (y - gy) / r;
+      const inside = nx * nx + ny * ny;
+      if (inside <= 1) {
+        const nz = Math.sqrt(1 - inside);                     // how much this spot faces us
+        const facingLight = Math.max(0, nx * lx + ny * ly + nz * lz) * strength;
+        const wave = noise(Math.floor((x - gx + y * 0.5 + drift) / 3), Math.floor(y / 2));
+        const brightness = facingLight + (wave - 0.5) * 0.16 + (threshold - 0.5) * 0.22;
+        let shade = 0;
+        if (brightness > 0.08) shade = 1;
+        if (brightness > 0.30) shade = 2;
+        if (brightness > 0.55) shade = 3;
+        if (brightness > 0.82) shade = 4;
+        const cloud = sky >= 5 && cloudAt(x, y);
+        // sky step 9: a cloud up and to the left casts a shadow here
+        if (sky >= 9 && !cloud && shade > 0 && cloudAt(x - 3, y - 2)) shade--;
+        c = shade === 0 && wave > 0.8 ? COLOUR.deepWave : COLOUR.water[shade];
+        // stage 7: glints on the lit water
+        if (stage >= 7 && shade >= 3 && noise(x + (frame >> 2) * 13, y * 7) < 0.05) c = COLOUR.glint;
+        // sky steps 1 and 2: mist at the rim of the lit side
+        if (sky >= 1 && facingLight > 0.15 && (inside - (0.92 - Math.min(sky, 2) * 0.14)) * 3 > threshold + 0.25) c = COLOUR.mist;
+        if (cloud) c = facingLight > 0.35 ? COLOUR.cloud[2] : (facingLight > 0.08 ? COLOUR.cloud[1] : COLOUR.cloud[0]);
+      } else if (airWidth && inside < airEdge) {
+        // sky steps 3 to 8: the expanse, a band of air around the world
+        const lit = (nx * lx + ny * ly) / Math.sqrt(inside) > -0.1;
+        const thickness = (airEdge - inside) / (airEdge - 1) * (lit ? 0.95 : 0.5);
+        if (thickness > threshold) c = lit ? (sky >= 8 ? COLOUR.air[2] : COLOUR.air[1]) : COLOUR.air[0];
+      } else if (stage >= 8 && inside < 1.22) {
+        // stage 8: a halo on the lit side
+        if (nx * lx + ny * ly > -0.1 && (1.22 - inside) / 0.22 * 0.9 > threshold) c = COLOUR.halo;
+      }
+
+      pixels[i++] = c[0]; pixels[i++] = c[1]; pixels[i++] = c[2]; pixels[i++] = 255;
+    }
+  }
+}
+
+// --- putting it on the page ---------------------------------------
+const canvas = el("world");
+const ctx = canvas.getContext("2d");
+let view = null;       // canvas size and globe position
+let image = null;      // the grid of pixels we paint into
+
+// Match the canvas to the black band, and float the globe in the gap
+// between the title and the score.
+function measure() {
+  const band = el("cosmos").getBoundingClientRect();
+  const gap = el("spaceGap").getBoundingClientRect();
+  const w = Math.max(40, Math.ceil(band.width / PIXEL_SIZE));
+  const h = Math.max(40, Math.ceil(band.height / PIXEL_SIZE));
+  canvas.width = w;
+  canvas.height = h;
+  image = ctx.createImageData(w, h);
+  view = {
+    w: w, h: h,
+    gx: Math.round((gap.left + gap.width / 2 - band.left) / PIXEL_SIZE),
+    gy: Math.round((gap.top + gap.height / 2 - band.top) / PIXEL_SIZE),
+    r: Math.round(Math.min(gap.height * 0.46, band.width * 0.3) / PIXEL_SIZE)
+  };
+}
+
+let shownProgress = 0;   // what is on screen now
+let goal = 0;            // where the light is heading
+let currentDay = 0;
+let currentStage = 0;
+let frame = 0;
+const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function draw() {
+  if (!view) measure();
+  paint(image.data, view, currentDay, shownProgress, currentStage, frame);
+  ctx.putImageData(image, 0, 0);
+}
+
+// Called by render() whenever the points change.
+function showWorld(day, progress, stage) {
+  if (day !== currentDay) shownProgress = progress === 1 ? 1 : 0;   // a different world: no glide
+  currentDay = day;
+  goal = progress;
+  currentStage = stage;
+  if (calmMotion) { shownProgress = goal; draw(); }
+}
+
+// The world is always gently alive: about 12 pictures a second.
+if (!calmMotion) {
+  setInterval(() => {
+    frame++;
+    shownProgress += (goal - shownProgress) * 0.12;
+    if (Math.abs(goal - shownProgress) < 0.002) shownProgress = goal;
+    draw();
+  }, 80);
+}
+
+// Redraw at the new size if the window changes.
+new ResizeObserver(() => { measure(); draw(); }).observe(el("cosmos"));
+
+function showWord(key) {
+  const word = WORDS[key];
+  if (!word) return;
+  const card = el("wordcard");
+  card.hidden = false;
+  card.innerHTML =
+    '<div class="original" lang="' + (word.lang === "Greek" ? "el" : "he") + '">' + word.original + "</div>" +
+    "<div><strong>" + word.say + "</strong> <span class=\"soft\">(" + word.lang + ")</span></div>" +
+    "<div>" + word.meaning + "</div>";
+}
+
+/* ==================================================================
+   5. WIRING  (connect clicks to the rules)
+   ================================================================== */
+
+el("looks").addEventListener("click", (event) => {
+  const look = event.target.dataset.look;
+  if (!LOOKS.includes(look)) return;
+  state.look = look;
+  saveState();
+  render();
+});
+
+// One handler for all three pixel rows. Each row names the setting it changes.
+el("pixelBox").addEventListener("click", (event) => {
+  const value = event.target.dataset.value;
+  const group = event.target.closest("[data-setting]");
+  if (!value || !group) return;
+  state[group.dataset.setting] = value;
+  saveState();
+  render();
+});
+
+// Tap a world in the row to look at it; tap the current one to come back.
+el("days").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  viewDay = Number(button.dataset.day);
+  render();
+});
+
+el("btnRead").addEventListener("click", () => completeStep("read"));
+
+el("verses").addEventListener("click", (event) => {
+  const key = event.target.dataset.key;
+  if (!key) return;
+  completeStep("word");   // render() rebuilds the passage, so show the card after
+  showWord(key);
+});
+
+el("btnJournal").addEventListener("click", () => {
+  const line = el("journal").value.trim();
+  if (line.length < MIN_JOURNAL_LENGTH) {
+    el("journalHint").textContent = "Write at least " + MIN_JOURNAL_LENGTH + " characters.";
+    return;
+  }
+  state.journal.push({ reference: READINGS[state.readingIndex].reference, line: line });
+  el("journalHint").textContent = "Saved on this device only.";
+  completeStep("journal");
+});
+
+el("btnShare").addEventListener("click", async () => {
+  const text = plainText(READINGS[state.readingIndex]);
+  try {
+    await navigator.clipboard.writeText(text);
+    el("shareHint").textContent = "Copied. Paste it to a friend.";
+  } catch (error) {
+    el("shareHint").textContent = "Could not copy here. Select the passage and copy it yourself.";
+  }
+  completeStep("share");
+});
+
+el("btnNext").addEventListener("click", () => {
+  el("wordcard").hidden = true;
+  el("journal").value = "";
+  el("journalHint").textContent = "";
+  el("shareHint").textContent = "";
+  nextReading();
+});
+
+el("btnReset").addEventListener("click", () => {
+  const keep = ["look", "pixelFont", "pixelHead", "pixelPalette"].map((key) => [key, state[key]]);
+  state = freshState();
+  keep.forEach(([key, value]) => { state[key] = value; });
+  el("wordcard").hidden = true;
+  el("journal").value = "";
+  el("journalHint").textContent = "";
+  el("shareHint").textContent = "";
+  saveState();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
